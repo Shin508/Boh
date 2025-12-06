@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestione Verbali - Polizia Roma Capitale</title>
+    <link rel="stylesheet" href="/src/css/style.css">
+    <link rel="stylesheet" href="/src/css/admin.css">
+    <link rel="stylesheet" href="/src/css/admin-nav.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-page">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <!-- Top Bar -->
+        <div class="navbar-top">
+            <div class="navbar-top-container">
+                <div class="navbar-top-left">
+                    Ministero dell'Economia e delle Finanze
+                </div>
+                <div class="navbar-top-right">
+                    <select class="navbar-lang">
+                        <option>ITA</option>
+                        <option>ENG</option>
+                    </select>
+                    <div class="navbar-user-profile">
+                        <img src="/src/img/default-avatar.png" alt="Avatar" class="navbar-user-avatar" id="nav-avatar">
+                        <div class="navbar-user-info">
+                            <span class="navbar-user-name" id="nav-name">Caricamento...</span>
+                            <span class="navbar-user-role">Agente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="navbar-main">
+            <div class="navbar-main-container">
+                <a href="/" class="navbar-logo">
+                    <img src="/src/img/logo.avif" alt="Polizia Roma Capitale" class="navbar-logo-img">
+                    <span class="navbar-logo-text">
+                        <span>POLIZIA</span>
+                        <span>ROMA CAPITALE</span>
+                    </span>
+                </a>
+
+
+
+                <button class="hamburger-menu" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="admin-dropdown">
+                    <div class="admin-dropdown-header">
+                        <h3>Menu Operativo</h3>
+                        <p>Gestione attività</p>
+                    </div>
+                    <div class="admin-dropdown-menu">
+                        <a href="/admin/dashboard" class="admin-dropdown-link">📊 Dashboard</a>
+                        <a href="/admin/ore" class="admin-dropdown-link">⏰ Registro Ore</a>
+                        <a href="/admin/turni" class="admin-dropdown-link">📅 Turni Assegnati</a>
+                        <a href="/admin/verbali" class="admin-dropdown-link active">📝 Verbali</a>
+                        <a href="/auth/logout" class="admin-dropdown-link logout">🚪 Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div id="alert-container"></div>
+
+        <div class="dashboard-grid">
+            <!-- Left Column: Form -->
+            <div class="left-column">
+                <div class="admin-card">
+                    <h2 class="form-title">➕ Nuovo Verbale</h2>
+                    <form id="verbali-form">
+                        <div class="form-group">
+                            <label class="form-label">Titolo *</label>
+                            <input type="text" id="titolo" class="form-input" required
+                                placeholder="Es. Controllo Veicolo...">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Data Evento *</label>
+                            <input type="date" id="data-evento" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Contenuto *</label>
+                            <textarea id="contenuto" class="form-textarea" required
+                                placeholder="Descrizione dettagliata..." style="min-height: 200px;"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">✓ Salva Verbale</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: List -->
+            <div class="right-column">
+                <div class="admin-card">
+                    <h2 class="form-title">📋 Archivio Verbali</h2>
+                    <div id="verbali-container" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <p class="table-empty" style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                            Caricamento...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/src/js/admin-auth.js"></script>
+    <script src="/src/js/admin-nav.js"></script>
+    <script>
+        document.getElementById('data-evento').valueAsDate = new Date();
+
+        // Load User Info
+        async function loadUserInfo() {
+            try {
+                const response = await fetch('/api/user/profile');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.dipendente) {
+                        document.getElementById('nav-name').textContent = `${data.dipendente.nome} ${data.dipendente.cognome}`;
+                    }
+                }
+            } catch (e) { console.error(e); }
+        }
+        loadUserInfo();
+
+        async function loadVerbali() {
+            try {
+                const response = await fetch('/api/verbali');
+                const data = await response.json();
+                const container = document.getElementById('verbali-container');
+                if (data.verbali.length === 0) {
+                    container.innerHTML = '<p class="table-empty" style="text-align: center; padding: 2rem; color: var(--text-secondary);">Nessun verbale caricato</p>';
+                    return;
+                }
+                container.innerHTML = data.verbali.map(verbale => `
+                    <div style="background: var(--input-bg); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem; transition: all 0.2s;">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                            <h3 style="color: var(--primary-blue); font-size: 1.1rem; margin: 0;">📄 ${verbale.titolo}</h3>
+                            <span style="font-size: 0.8rem; color: var(--text-secondary); background: var(--white); padding: 0.2rem 0.6rem; border-radius: 4px; border: 1px solid var(--border-color);">
+                                ${new Date(verbale.data_evento).toLocaleDateString('it-IT')}
+                            </span>
+                        </div>
+                        <p style="color: var(--text-primary); font-size: 0.95rem; line-height: 1.6; white-space: pre-wrap; margin-bottom: 1rem;">${verbale.contenuto}</p>
+                        <div style="font-size: 0.8rem; color: var(--text-secondary); text-align: right; border-top: 1px solid var(--border-color); padding-top: 0.5rem;">
+                            Creato il: ${new Date(verbale.created_at).toLocaleDateString('it-IT')}
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Errore caricamento verbali:', error);
+            }
+        }
+
+        document.getElementById('verbali-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const titolo = document.getElementById('titolo').value.trim();
+            const contenuto = document.getElementById('contenuto').value.trim();
+            const data_evento = document.getElementById('data-evento').value;
+            try {
+                const response = await fetch('/api/verbali', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ titolo, contenuto, data_evento })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    showAlert('✓ Verbale salvato con successo!', 'success');
+                    document.getElementById('verbali-form').reset();
+                    document.getElementById('data-evento').valueAsDate = new Date();
+                    loadVerbali();
+                } else {
+                    showAlert('✗ ' + (result.error || 'Errore durante il salvataggio'), 'error');
+                }
+            } catch (error) {
+                showAlert('✗ Errore di connessione', 'error');
+            }
+        });
+
+        function showAlert(message, type) {
+            const container = document.getElementById('alert-container');
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+            container.appendChild(alertDiv);
+            setTimeout(() => alertDiv.remove(), 3000);
+        }
+
+        setTimeout(loadVerbali, 500);
+    </script>
+</body>
+
+</html>

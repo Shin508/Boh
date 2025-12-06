@@ -1,0 +1,224 @@
+/* ===================================
+   ADMIN NAVBAR STYLES
+   =================================== */
+
+/* Navbar Main Container - Flexbox Layout */
+.navbar-main-container {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 1400px;
+    /* Standard width */
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 80px;
+}
+
+/* Navbar Menu Flexbox */
+.navbar-menu {
+    display: flex !important;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 1.5rem;
+}
+
+/* User Profile Box in Navbar */
+.navbar-user-profile {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 16px;
+    background: rgba(255, 255, 255, 0.1);
+    /* Glass effect on blue header */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    /* Pill shape */
+    margin-left: auto;
+    transition: background var(--transition-fast);
+}
+
+.navbar-user-profile:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.navbar-user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-gold);
+}
+
+.navbar-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.navbar-user-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    /* Changed to primary for white bg */
+    white-space: nowrap;
+}
+
+.navbar-user-role {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Hamburger Menu Button (inside navbar) */
+.hamburger-menu {
+    background: transparent !important;
+    border: 1px solid var(--border-color) !important;
+    cursor: pointer;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px !important;
+    margin-right: 0;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+}
+
+.hamburger-menu:hover {
+    background: var(--input-bg) !important;
+    border-color: var(--primary-blue) !important;
+}
+
+.hamburger-menu span {
+    display: block !important;
+    width: 22px;
+    height: 2px;
+    background: var(--text-primary) !important;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+.hamburger-menu.active {
+    background: var(--primary-blue) !important;
+}
+
+.hamburger-menu.active span {
+    background: var(--white) !important;
+}
+
+.hamburger-menu.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger-menu.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-menu.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Admin Dropdown Menu */
+.admin-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    z-index: 1000;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    min-width: 240px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+.admin-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.admin-dropdown-header {
+    padding: 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+    background: var(--input-bg);
+}
+
+.admin-dropdown-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.admin-dropdown-header p {
+    margin: 0.25rem 0 0 0;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.admin-dropdown-menu {
+    padding: 0.5rem;
+}
+
+.admin-dropdown-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.8rem 1rem;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    margin-bottom: 2px;
+}
+
+.admin-dropdown-link:hover {
+    background: var(--input-bg);
+    color: var(--primary-blue);
+}
+
+.admin-dropdown-link.active {
+    background: rgba(13, 71, 161, 0.1);
+    /* Light primary blue */
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+
+.admin-dropdown-link.logout {
+    color: var(--accent-red);
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--border-color);
+    border-radius: 0 0 8px 8px;
+    /* Rounded bottom corners only if at bottom */
+}
+
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .navbar-user-profile {
+        display: none !important;
+    }
+
+    .hamburger-menu {
+        margin-right: 0;
+    }
+
+    .admin-dropdown {
+        left: 1rem;
+        right: 1rem;
+        min-width: auto;
+        top: 100%;
+    }
+}

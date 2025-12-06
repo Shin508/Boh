@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portale Operativo - Polizia Roma Capitale</title>
+    <link rel="stylesheet" href="/src/css/style.css">
+    <link rel="stylesheet" href="/src/css/admin.css">
+    <link rel="stylesheet" href="/src/css/admin-nav.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <!-- Top Bar -->
+    <div class="navbar-top">
+        <div class="navbar-top-container">
+            <div class="navbar-top-left">
+                Ministero dell'Economia e delle Finanze
+            </div>
+            <div class="navbar-top-right">
+                <select class="navbar-lang">
+                    <option>ITA</option>
+                    <option>ENG</option>
+                </select>
+                <div class="navbar-user-profile">
+                    <img src="/src/img/default-avatar.png" alt="Avatar" class="navbar-user-avatar" id="nav-avatar">
+                    <div class="navbar-user-info">
+                        <span class="navbar-user-name" id="nav-name">Caricamento...</span>
+                        <span class="navbar-user-role">Agente Scelto</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <div class="navbar-main">
+        <div class="navbar-main-container">
+            <a href="/" class="navbar-logo">
+                <img src="/src/img/logo.avif" alt="Polizia Roma Capitale" class="navbar-logo-img">
+                <span class="navbar-logo-text">
+                    <span>POLIZIA</span>
+                    <span>ROMA CAPITALE</span>
+                </span>
+            </a>
+
+            <ul class="navbar-menu">
+                <li class="navbar-item">
+                    <a href="/" class="navbar-link">Home</a>
+                </li>
+
+                <li class="navbar-item">
+                    <span class="navbar-link">
+                        Scopri il Corpo
+                        <i>▼</i>
+                    </span>
+                    <div class="dropdown-menu">
+                        <a href="/storia" class="dropdown-link">Storia</a>
+                        <a href="/funzionari" class="dropdown-link">Funzionari</a>
+                        <a href="/parco-mezzi" class="dropdown-link">Parco Mezzi</a>
+                        <a href="/missione" class="dropdown-link">La Nostra Missione</a>
+                    </div>
+                </li>
+
+                <li class="navbar-item">
+                    <a href="/notizie" class="navbar-link">Notizie</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Gold Accent Bar -->
+    <div class="navbar-accent"></div>
+</nav>
+
+
+
+
+
+<button class="hamburger-menu" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+</button>
+
+<div class="admin-dropdown">
+    <div class="admin-dropdown-header">
+        <h3>Menu Operativo</h3>
+        <p>Gestione attività</p>
+    </div>
+    <div class="admin-dropdown-menu">
+        <a href="/admin/dashboard" class="admin-dropdown-link active">📊 Dashboard</a>
+        <a href="/admin/ore" class="admin-dropdown-link">⏰ Registro Ore</a>
+        <a href="/admin/turni" class="admin-dropdown-link">📅 Turni Assegnati</a>
+        <a href="/admin/verbali" class="admin-dropdown-link">📝 Verbali</a>
+        <a href="/auth/logout" class="admin-dropdown-link logout">🚪 Logout</a>
+    </div>
+</div>
+</div>
+</div>
+</nav>
+
+<div class="admin-container">
+    <div id="alert-container"></div>
+
+    <div class="dashboard-grid">
+        <!-- Left Column: Status Sidebar -->
+        <div class="left-column">
+            <!-- Status Card -->
+            <div class="admin-card status-card" id="status-card">
+                <div class="status-header">
+                    <span class="status-title">Stato Servizio</span>
+                    <span class="status-badge" id="status-badge">NON ATTIVO</span>
+                </div>
+
+                <div class="pulse-container">
+                    <div class="pulse-circle"></div>
+                    <i class="fa-solid fa-tower-broadcast pulse-icon"></i>
+                </div>
+
+                <div class="duty-toggle-container">
+                    <span class="duty-label" id="duty-label">Inizia Turno</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="duty-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Quick Info Card -->
+            <div class="admin-card">
+                <h3 class="status-title" style="margin-bottom: 1.5rem;">Informazioni Rapide</h3>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-solid fa-building-shield"></i></div>
+                    <div class="info-content">
+                        <h4>Commissariato</h4>
+                        <p>Centrale Operativa</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+                    <div class="info-content">
+                        <h4>Ultimo Accesso</h4>
+                        <p id="last-access">Oggi, --:--</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colleagues Card -->
+            <div class="admin-card">
+                <h3 class="status-title" style="margin-bottom: 1rem;">Colleghi in Servizio</h3>
+                <div id="colleagues-list" style="display: flex; flex-direction: column; gap: 0.8rem;">
+                    <p style="color: var(--text-secondary); font-size: 0.9rem;">Caricamento...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Tabs & Content -->
+        <div class="right-column">
+            <!-- Tabs -->
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" onclick="switchTab('calls')">
+                    <i class="fa-solid fa-phone-volume"></i> Chiamate Attive
+                </button>
+                <button class="tab-btn" onclick="switchTab('history')">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Storico Attività
+                </button>
+            </div>
+
+            <!-- Tab Content: Active Calls -->
+            <div id="tab-calls" class="tab-content active">
+                <div class="admin-card">
+                    <div class="table-header"
+                        style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <h2 class="form-title" style="margin: 0;">📞 Centrale Operativa</h2>
+                        <button onclick="loadCalls()"
+                            style="background: none; border: none; color: var(--primary-blue); cursor: pointer; font-weight: 600;">
+                            <i class="fa-solid fa-rotate-right"></i> Aggiorna
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Orario</th>
+                                    <th>Cittadino</th>
+                                    <th>Posizione</th>
+                                    <th>Motivo</th>
+                                    <th>Stato</th>
+                                    <th>Azioni</th>
+                                </tr>
+                            </thead>
+                            <tbody id="calls-tbody">
+                                <tr>
+                                    <td colspan="6" class="table-empty"
+                                        style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                                        <i class="fa-solid fa-spinner fa-spin"></i> Caricamento chiamate...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: History (Placeholder) -->
+            <div id="tab-history" class="tab-content">
+                <div class="admin-card" style="text-align: center; padding: 4rem;">
+                    <i class="fa-solid fa-clipboard-list"
+                        style="font-size: 3rem; color: var(--text-secondary); margin-bottom: 1rem;"></i>
+                    <h3 style="color: var(--text-primary);">Nessuna attività recente</h3>
+                    <p style="color: var(--text-secondary);">Lo storico delle tue attività apparirà qui.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="/src/js/admin-auth.js"></script>
+<script src="/src/js/admin-nav.js"></script>
+<script>
+    // === STATE ===
+    let isOnDuty = false;
+    let callsInterval = null;
+
+    // === UI ELEMENTS ===
+    const dutyToggle = document.getElementById('duty-toggle');
+    const statusCard = document.getElementById('status-card');
+    const statusBadge = document.getElementById('status-badge');
+    const dutyLabel = document.getElementById('duty-label');
+    const lastAccessEl = document.getElementById('last-access');
+
+    // === INITIALIZATION ===
+    async function initDashboard() {
+        await loadUserInfo();
+        loadCalls();
+        loadColleagues();
+        callsInterval = setInterval(() => {
+            loadCalls();
+            loadColleagues();
+        }, 10000);
+    }
+
+    // === USER INFO ===
+    async function loadUserInfo() {
+        try {
+            const response = await fetch('/api/user/profile');
+            if (response.ok) {
+                const data = await response.json();
+                if (data.dipendente) {
+                    document.getElementById('nav-name').textContent = `${data.dipendente.nome} ${data.dipendente.cognome}`;
+                }
+            }
+        } catch (e) {
+            console.error('Error loading profile:', e);
+            showAlert('Errore caricamento profilo', 'error');
+        }
+    }
+
+    // === DUTY TOGGLE ===
+    dutyToggle.addEventListener('change', async (e) => {
+        const newStatus = e.target.checked;
+
+        try {
+            const response = await fetch('/api/duty/toggle', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ on_duty: newStatus })
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                isOnDuty = newStatus;
+                updateDutyUI();
+                showAlert(result.message, newStatus ? 'success' : 'info');
+            } else {
+                // Revert toggle if failed
+                e.target.checked = !newStatus;
+                showAlert('Errore aggiornamento stato', 'error');
+            }
+        } catch (error) {
+            console.error('Duty toggle error:', error);
+            e.target.checked = !newStatus; // Revert
+            showAlert('Errore di connessione', 'error');
+        }
+    });
+
+    function updateDutyUI() {
+        if (isOnDuty) {
+            statusCard.classList.add('active');
+            statusBadge.textContent = 'ATTIVO';
+            statusBadge.style.background = '#dcfce7';
+            statusBadge.style.color = 'var(--accent-green)';
+            dutyLabel.textContent = 'In Servizio';
+        } else {
+            statusCard.classList.remove('active');
+            statusBadge.textContent = 'NON ATTIVO';
+            statusBadge.style.background = '#fee2e2';
+            statusBadge.style.color = 'var(--accent-red)';
+            dutyLabel.textContent = 'Inizia Turno';
+        }
+    }
+
+    // === TABS LOGIC ===
+    window.switchTab = (tabName) => {
+        // Update Buttons
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+
+        // Update Content
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        document.getElementById(`tab-${tabName}`).classList.add('active');
+    };
+
+    // === CALLS LOGIC ===
+    async function loadCalls() {
+        try {
+            const response = await fetch('/api/calls');
+            if (!response.ok) throw new Error('Network response was not ok');
+
+            const data = await response.json();
+            const tbody = document.getElementById('calls-tbody');
+
+            if (!data.calls || data.calls.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="table-empty" style="text-align: center; padding: 2rem; color: var(--text-secondary);">Nessuna chiamata attiva</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = data.calls.map(call => {
+                const statusClass = call.stato === 'Presa in Carico' ? 'status-accepted' : 'status-pending';
+                const actions = call.stato === 'In Attesa'
+                    ? `<button onclick="acceptCall(${call.id})" class="btn-action btn-accept"><i class="fa-solid fa-check"></i> Accetta</button>`
+                    : `<button onclick="closeCall(${call.id})" class="btn-action btn-close"><i class="fa-solid fa-xmark"></i> Chiudi</button>`;
+
+                return `
+                        <tr>
+                            <td>${new Date(call.created_at).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}</td>
+                            <td><strong>${call.cittadino}</strong></td>
+                            <td>${call.posizione}</td>
+                            <td>${call.motivo}</td>
+                            <td><span class="call-status-badge ${statusClass}">${call.stato}</span></td>
+                            <td class="calls-table-actions">${actions}</td>
+                        </tr>
+                    `;
+            }).join('');
+        } catch (error) {
+            console.error('Error loading calls:', error);
+        }
+    }
+
+    // === COLLEAGUES LOGIC ===
+    async function loadColleagues() {
+        try {
+            const response = await fetch('/api/colleagues/active');
+            if (response.ok) {
+                const data = await response.json();
+                const container = document.getElementById('colleagues-list');
+
+                if (!data.colleagues || data.colleagues.length === 0) {
+                    container.innerHTML = '<p style="color: var(--text-secondary); font-size: 0.9rem;">Nessun collega in servizio.</p>';
+                    return;
+                }
+
+                container.innerHTML = data.colleagues.map(c => `
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <img src="${c.discord_avatar || '/src/img/default-avatar.png'}" 
+                                 style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--accent-green);">
+                            <div>
+                                <div style="font-weight: 600; font-size: 0.9rem; color: var(--text-primary);">${c.nome} ${c.cognome}</div>
+                                <div style="font-size: 0.75rem; color: var(--accent-green);">In Servizio</div>
+                            </div>
+                        </div>
+                    `).join('');
+            }
+        } catch (e) { console.error('Error loading colleagues:', e); }
+    }
+
+    window.acceptCall = async (id) => {
+        if (!confirm('Vuoi prendere in carico questa chiamata?')) return;
+        try {
+            const response = await fetch(`/api/calls/${id}/accept`, { method: 'PUT' });
+            if (response.ok) {
+                showAlert('Chiamata accettata', 'success');
+                loadCalls();
+            }
+        } catch (e) { showAlert('Errore', 'error'); }
+    };
+
+    window.closeCall = async (id) => {
+        if (!confirm('Vuoi chiudere e archiviare questa chiamata?')) return;
+        try {
+            const response = await fetch(`/api/calls/${id}`, { method: 'DELETE' });
+            if (response.ok) {
+                showAlert('Chiamata chiusa', 'success');
+                loadCalls();
+            }
+        } catch (e) { showAlert('Errore', 'error'); }
+    };
+
+    function showAlert(message, type) {
+        const container = document.getElementById('alert-container');
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type}`;
+        alertDiv.innerHTML = `<i class="fa-solid fa-${type === 'success' ? 'check-circle' : 'circle-info'}"></i> ${message}`;
+        container.appendChild(alertDiv);
+        setTimeout(() => alertDiv.remove(), 3000);
+    }
+
+    // Start
+    initDashboard();
+</script>
+</body>
+
+</html>

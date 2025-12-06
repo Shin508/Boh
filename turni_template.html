@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestione Turni - Polizia Roma Capitale</title>
+    <link rel="stylesheet" href="/src/css/style.css">
+    <link rel="stylesheet" href="/src/css/admin.css">
+    <link rel="stylesheet" href="/src/css/admin-nav.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-page">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-main">
+            <div class="navbar-main-container">
+                <a href="/" class="navbar-logo">
+                    <img src="/src/img/logo.avif" alt="Polizia Roma Capitale" class="navbar-logo-img">
+                    <span class="navbar-logo-text">
+                        <span>POLIZIA</span>
+                        <span>ROMA CAPITALE</span>
+                    </span>
+                </a>
+
+                <div class="navbar-user-profile">
+                    <img src="/src/img/default-avatar.png" alt="Avatar" class="navbar-user-avatar" id="nav-avatar">
+                    <div class="navbar-user-info">
+                        <span class="navbar-user-name" id="nav-name">Caricamento...</span>
+                        <span class="navbar-user-role">Agente</span>
+                    </div>
+                </div>
+
+                <button class="hamburger-menu" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="admin-dropdown">
+                    <div class="admin-dropdown-header">
+                        <h3>Menu Operativo</h3>
+                        <p>Gestione attività</p>
+                    </div>
+                    <div class="admin-dropdown-menu">
+                        <a href="/admin/dashboard" class="admin-dropdown-link">📊 Dashboard</a>
+                        <a href="/admin/ore" class="admin-dropdown-link">⏰ Registro Ore</a>
+                        <a href="/admin/turni" class="admin-dropdown-link active">📅 Turni Assegnati</a>
+                        <a href="/admin/verbali" class="admin-dropdown-link">📝 Verbali</a>
+                        <a href="/auth/logout" class="admin-dropdown-link logout">🚪 Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div id="alert-container"></div>
+
+        <div class="dashboard-grid">
+            <!-- Left Column: Form -->
+            <div class="left-column">
+                <div class="admin-card">
+                    <h2 class="form-title">➕ Assegna Turno</h2>
+                    <form id="turni-form">
+                        <div class="form-group">
+                            <label class="form-label">Data/Ora Inizio *</label>
+                            <input type="datetime-local" id="data-inizio" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Data/Ora Fine *</label>
+                            <input type="datetime-local" id="data-fine" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Tipo Turno *</label>
+                            <select id="tipo-turno" class="form-select" required>
+                                <option value="">Seleziona tipo...</option>
+                                <option value="Mattina">Mattina (06:00 - 14:00)</option>
+                                <option value="Pomeriggio">Pomeriggio (14:00 - 22:00)</option>
+                                <option value="Notte">Notte (22:00 - 06:00)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Note (opzionale)</label>
+                            <textarea id="note" class="form-textarea" placeholder="Note operative..."
+                                style="min-height: 80px;"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">✓ Salva Turno</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Table -->
+            <div class="right-column">
+                <div class="admin-card">
+                    <h2 class="form-title">📋 Turni Programmati</h2>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Inizio</th>
+                                    <th>Fine</th>
+                                    <th>Tipo</th>
+                                    <th>Note</th>
+                                </tr>
+                            </thead>
+                            <tbody id="turni-tbody">
+                                <tr>
+                                    <td colspan="4" class="table-empty"
+                                        style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                                        Caricamento...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/src/js/admin-auth.js"></script>
+    <script src="/src/js/admin-nav.js"></script>
+    <script>
+        // Load User Info
+        async function loadUserInfo() {
+            try {
+                const response = await fetch('/api/user/profile');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.dipendente) {
+                        document.getElementById('nav-name').textContent = `${data.dipendente.nome} ${data.dipendente.cognome}`;
+                    }
+                }
+            } catch (e) { console.error(e); }
+        }
+        loadUserInfo();
+
+        async function loadTurni() {
+            try {
+                const response = await fetch('/api/turni');
+                const data = await response.json();
+                const tbody = document.getElementById('turni-tbody');
+                if (data.turni.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 2rem; color: var(--text-secondary);">Nessun turno registrato</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = data.turni.map(turno => {
+                    const badge = turno.tipo_turno === 'Mattina' ? '🌅' :
+                        turno.tipo_turno === 'Pomeriggio' ? '☀️' : '🌙';
+                    return `
+                        <tr>
+                            <td>${new Date(turno.data_inizio).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}</td>
+                            <td>${new Date(turno.data_fine).toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })}</td>
+                            <td><span style="font-weight: 600;">${badge} ${turno.tipo_turno}</span></td>
+                            <td>${turno.note || '<span style="color: var(--text-secondary);">-</span>'}</td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (error) {
+                console.error('Errore caricamento turni:', error);
+            }
+        }
+
+        document.getElementById('turni-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data_inizio = document.getElementById('data-inizio').value;
+            const data_fine = document.getElementById('data-fine').value;
+            const tipo_turno = document.getElementById('tipo-turno').value;
+            const note = document.getElementById('note').value.trim();
+            try {
+                const response = await fetch('/api/turni', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data_inizio, data_fine, tipo_turno, note: note || null })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    showAlert('✓ Turno registrato con successo!', 'success');
+                    document.getElementById('turni-form').reset();
+                    loadTurni();
+                } else {
+                    showAlert('✗ ' + (result.error || 'Errore durante il salvataggio'), 'error');
+                }
+            } catch (error) {
+                showAlert('✗ Errore di connessione', 'error');
+            }
+        });
+
+        function showAlert(message, type) {
+            const container = document.getElementById('alert-container');
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+            container.appendChild(alertDiv);
+            setTimeout(() => alertDiv.remove(), 3000);
+        }
+
+        setTimeout(loadTurni, 500);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Polizia Roma Capitale - Sito Ufficiale. Al servizio della città e dei cittadini.">
+  <title>Polizia Roma Capitale - Home</title>
+  <link rel="stylesheet" href="/src/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <!-- Top Bar -->
+    <div class="navbar-top">
+      <div class="navbar-top-container">
+        <div class="navbar-top-left">
+          Ministero dell'Economia e delle Finanze
+        </div>
+        <div class="navbar-top-right">
+          <select class="navbar-lang">
+            <option>ITA</option>
+            <option>ENG</option>
+          </select>
+          <a href="/login" class="btn-login-top">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path
+                d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z" />
+            </svg>
+            Area Dipendenti
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <div class="navbar-main">
+      <div class="navbar-main-container">
+        <a href="/" class="navbar-logo">
+          <img src="/src/img/logo.avif" alt="Polizia Roma Capitale" class="navbar-logo-img">
+          <span class="navbar-logo-text">
+            <span>POLIZIA</span>
+            <span>ROMA CAPITALE</span>
+          </span>
+        </a>
+
+        <ul class="navbar-menu">
+          <li class="navbar-item">
+            <a href="/" class="navbar-link">Home</a>
+          </li>
+
+          <li class="navbar-item">
+            <span class="navbar-link">
+              Scopri il Corpo
+              <i>▼</i>
+            </span>
+            <div class="dropdown-menu">
+              <a href="/storia" class="dropdown-link">Storia</a>
+              <a href="/funzionari" class="dropdown-link">Funzionari</a>
+              <a href="/parco-mezzi" class="dropdown-link">Parco Mezzi</a>
+              <a href="/missione" class="dropdown-link">La Nostra Missione</a>
+            </div>
+          </li>
+
+          <li class="navbar-item">
+            <a href="/notizie" class="navbar-link">Notizie</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Gold Accent Bar -->
+    <div class="navbar-accent"></div>
+  </nav>
+
+  <!-- Hero / Carousel Section -->
+  <section class="carousel-section">
+    <div class="carousel-container">
+      <div class="carousel-slide active">
+        <img src="/src/img/foto1.png" alt="Polizia Roma Capitale in servizio">
+        <div class="carousel-caption">
+          <h3>Al Servizio della Città</h3>
+          <p>Operativi 24 ore su 24 per la sicurezza dei cittadini</p>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <img src="/src/img/foto2.png" alt="Controllo del territorio">
+        <div class="carousel-caption">
+          <h3>Controllo del Territorio</h3>
+          <p>Presidio costante delle aree urbane di Roma</p>
+        </div>
+      </div>
+      <div class="carousel-slide">
+        <img src="/src/img/foto3.png" alt="Patrimonio storico">
+        <div class="carousel-caption">
+          <h3>Tutela del Patrimonio</h3>
+          <p>Protezione del patrimonio storico e culturale della Capitale</p>
+        </div>
+      </div>
+      <div class="carousel-indicators">
+        <button class="carousel-indicator active" data-slide="0"></button>
+        <button class="carousel-indicator" data-slide="1"></button>
+        <button class="carousel-indicator" data-slide="2"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servizi Section -->
+  <section class="section">
+    <h2 class="section-title">I Nostri Servizi</h2>
+    <p class="section-subtitle">La Polizia Roma Capitale opera quotidianamente per garantire la sicurezza e il rispetto
+      delle normative sul territorio della Capitale</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">🚦</div>
+        <h3 class="card-title">Controllo Traffico</h3>
+        <p class="card-text">Gestione e controllo del traffico urbano per garantire la mobilità e la sicurezza stradale
+          nella città di Roma.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <h3 class="card-title">Polizia Amministrativa</h3>
+        <p class="card-text">Controllo e verifica del rispetto delle normative amministrative e commerciali sul
+          territorio capitolino.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🏛️</div>
+        <h3 class="card-title">Tutela del Patrimonio</h3>
+        <p class="card-text">Protezione e valorizzazione del patrimonio storico, artistico e culturale della città di
+          Roma.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌳</div>
+        <h3 class="card-title">Polizia Ambientale</h3>
+        <p class="card-text">Vigilanza e tutela dell'ambiente urbano, delle aree verdi e del decoro della città.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🏪</div>
+        <h3 class="card-title">Commercio</h3>
+        <p class="card-text">Controllo delle attività commerciali, dei mercati rionali e del commercio ambulante.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🚨</div>
+        <h3 class="card-title">Sicurezza Urbana</h3>
+        <p class="card-text">Presidio del territorio e interventi per garantire la sicurezza dei cittadini romani.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Polizia Roma Capitale</h3>
+        <p>Al servizio della città dal 1873</p>
+        <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.7;">Corpo di Polizia Locale di Roma Capitale</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Link Utili</h3>
+        <a href="/storia">La Nostra Storia</a>
+        <a href="/funzionari">Funzionari</a>
+        <a href="/parco-mezzi">Parco Mezzi</a>
+        <a href="/missione">La Nostra Missione</a>
+        <a href="/notizie">Notizie</a>
+      </div>
+
+      <div class="footer-section">
+        <h3>Contatti</h3>
+        <p>Numero Verde: 060606</p>
+        <p>Email: info@poliziaromacapitale.it</p>
+        <p>PEC: polizialocale@pec.comune.roma.it</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Seguici</h3>
+        <a href="#">Twitter</a>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2024 Polizia Roma Capitale. Tutti i diritti riservati. | Privacy Policy | Cookie Policy | Note Legali
+      </p>
+    </div>
+  </footer>
+
+  <script src="/src/js/main.js"></script>
+  <script>
+    // Carousel automatico
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.carousel-slide');
+    const indicators = document.querySelectorAll('.carousel-indicator');
+
+    function showSlide(index) {
+      slides.forEach(slide => slide.classList.remove('active'));
+      indicators.forEach(indicator => indicator.classList.remove('active'));
+
+      slides[index].classList.add('active');
+      indicators[index].classList.add('active');
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    // Cambio automatico ogni 5 secondi
+    setInterval(nextSlide, 5000);
+
+    // Click sugli indicatori
+    indicators.forEach((indicator, index) => {
+      indicator.addEventListener('click', () => {
+        currentSlide = index;
+        showSlide(currentSlide);
+      });
+    });
+  </script>
+</body>
+
+</html>

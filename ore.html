@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestione Ore - Polizia Roma Capitale</title>
+    <link rel="stylesheet" href="/src/css/style.css">
+    <link rel="stylesheet" href="/src/css/admin.css">
+    <link rel="stylesheet" href="/src/css/admin-nav.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="admin-page">
+    <!-- Navbar -->
+    <nav class="navbar">
+        <!-- Top Bar -->
+        <div class="navbar-top">
+            <div class="navbar-top-container">
+                <div class="navbar-top-left">
+                    Ministero dell'Economia e delle Finanze
+                </div>
+                <div class="navbar-top-right">
+                    <select class="navbar-lang">
+                        <option>ITA</option>
+                        <option>ENG</option>
+                    </select>
+                    <div class="navbar-user-profile">
+                        <img src="/src/img/default-avatar.png" alt="Avatar" class="navbar-user-avatar" id="nav-avatar">
+                        <div class="navbar-user-info">
+                            <span class="navbar-user-name" id="nav-name">Caricamento...</span>
+                            <span class="navbar-user-role">Agente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="navbar-main">
+            <div class="navbar-main-container">
+                <a href="/" class="navbar-logo">
+                    <img src="/src/img/logo.avif" alt="Polizia Roma Capitale" class="navbar-logo-img">
+                    <span class="navbar-logo-text">
+                        <span>POLIZIA</span>
+                        <span>ROMA CAPITALE</span>
+                    </span>
+                </a>
+
+
+
+                <button class="hamburger-menu" aria-label="Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="admin-dropdown">
+                    <div class="admin-dropdown-header">
+                        <h3>Menu Operativo</h3>
+                        <p>Gestione attività</p>
+                    </div>
+                    <div class="admin-dropdown-menu">
+                        <a href="/admin/dashboard" class="admin-dropdown-link">📊 Dashboard</a>
+                        <a href="/admin/ore" class="admin-dropdown-link active">⏰ Registro Ore</a>
+                        <a href="/admin/turni" class="admin-dropdown-link">📅 Turni Assegnati</a>
+                        <a href="/admin/verbali" class="admin-dropdown-link">📝 Verbali</a>
+                        <a href="/auth/logout" class="admin-dropdown-link logout">🚪 Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div id="alert-container"></div>
+
+        <div class="dashboard-grid">
+            <!-- Left Column: Form -->
+            <div class="left-column">
+                <div class="admin-card">
+                    <h2 class="form-title">➕ Registra Ore</h2>
+                    <form id="ore-form">
+                        <div class="form-group">
+                            <label class="form-label">Data *</label>
+                            <input type="date" id="data" class="form-input" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Ore Lavorate *</label>
+                            <input type="number" id="ore-lavorate" class="form-input" step="0.5" min="0" max="24"
+                                required placeholder="Es. 8">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Note (opzionale)</label>
+                            <textarea id="note" class="form-textarea" placeholder="Dettagli servizio..."
+                                style="min-height: 100px;"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">✓ Salva Ore</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Table -->
+            <div class="right-column">
+                <div class="admin-card">
+                    <h2 class="form-title">📋 Storico Ore</h2>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Ore</th>
+                                    <th>Note</th>
+                                    <th>Registrato il</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ore-tbody">
+                                <tr>
+                                    <td colspan="4" class="table-empty"
+                                        style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                                        Caricamento...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/src/js/admin-auth.js"></script>
+    <script src="/src/js/admin-nav.js"></script>
+    <script>
+        document.getElementById('data').valueAsDate = new Date();
+
+        // Load User Info for Navbar
+        async function loadUserInfo() {
+            try {
+                const response = await fetch('/api/user/profile');
+                if (response.ok) {
+                    const data = await response.json();
+                    if (data.dipendente) {
+                        document.getElementById('nav-name').textContent = `${data.dipendente.nome} ${data.dipendente.cognome}`;
+                    }
+                }
+            } catch (e) { console.error(e); }
+        }
+        loadUserInfo();
+
+        async function loadOre() {
+            try {
+                const response = await fetch('/api/ore');
+                const data = await response.json();
+                const tbody = document.getElementById('ore-tbody');
+                if (data.ore.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 2rem; color: var(--text-secondary);">Nessuna ora registrata</td></tr>';
+                    return;
+                }
+                tbody.innerHTML = data.ore.map(ore => `
+                    <tr>
+                        <td>${new Date(ore.data).toLocaleDateString('it-IT')}</td>
+                        <td><span style="font-weight: 700; color: var(--primary-blue);">${ore.ore_lavorate}h</span></td>
+                        <td>${ore.note || '<span style="color: var(--text-secondary); font-style: italic;">-</span>'}</td>
+                        <td style="font-size: 0.85rem; color: var(--text-secondary);">${new Date(ore.created_at).toLocaleDateString('it-IT')}</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Errore caricamento ore:', error);
+            }
+        }
+
+        document.getElementById('ore-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data_ore = document.getElementById('data').value;
+            const ore_lavorate = document.getElementById('ore-lavorate').value;
+            const note = document.getElementById('note').value.trim();
+            try {
+                const response = await fetch('/api/ore', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: data_ore, ore_lavorate: parseFloat(ore_lavorate), note: note || null })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    showAlert('✓ Ore registrate con successo!', 'success');
+                    document.getElementById('ore-form').reset();
+                    document.getElementById('data').valueAsDate = new Date();
+                    loadOre();
+                } else {
+                    showAlert('✗ ' + (result.error || 'Errore durante il salvataggio'), 'error');
+                }
+            } catch (error) {
+                showAlert('✗ Errore di connessione', 'error');
+            }
+        });
+
+        function showAlert(message, type) {
+            const container = document.getElementById('alert-container');
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+            container.appendChild(alertDiv);
+            setTimeout(() => alertDiv.remove(), 3000);
+        }
+
+        setTimeout(loadOre, 500);
+    </script>
+</body>
+
+</html>

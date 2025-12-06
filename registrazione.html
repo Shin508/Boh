@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrazione - Polizia Roma Capitale</title>
+    <link rel="stylesheet" href="/src/css/style.css">
+    <link rel="stylesheet" href="/src/css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="auth-page">
+    <div class="auth-card wide">
+        <div class="auth-logo">
+            <img src="/src/img/logo.avif" alt="Polizia Roma Capitale">
+        </div>
+
+        <h1 class="auth-title">Completa il Profilo</h1>
+        <p class="auth-subtitle">Inserisci i tuoi dati anagrafici per finalizzare la registrazione.</p>
+
+        <div id="alert-container"></div>
+
+        <form id="registration-form" class="auth-form">
+            <div class="form-group">
+                <label class="form-label">Nome Discord</label>
+                <input type="text" id="discord-username" class="auth-input" disabled value="Caricamento...">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Nome *</label>
+                    <input type="text" id="nome" class="auth-input" required placeholder="Mario">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Cognome *</label>
+                    <input type="text" id="cognome" class="auth-input" required placeholder="Rossi">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Data di Nascita *</label>
+                <input type="date" id="data-nascita" class="auth-input" required>
+            </div>
+
+            <button type="submit" class="btn-auth btn-primary">
+                ✓ Completa Registrazione
+            </button>
+        </form>
+    </div>
+
+    <script>
+        (async function () {
+            try {
+                const response = await fetch('/api/auth/check');
+                const data = await response.json();
+                if (data.authenticated) {
+                    document.getElementById('discord-username').value = data.user.username;
+                } else {
+                    window.location.href = '/login';
+                }
+            } catch (error) {
+                window.location.href = '/login';
+            }
+        })();
+
+        document.getElementById('registration-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const nome = document.getElementById('nome').value.trim();
+            const cognome = document.getElementById('cognome').value.trim();
+            const data_nascita = document.getElementById('data-nascita').value;
+
+            if (!nome || !cognome || !data_nascita) {
+                showAlert('Tutti i campi sono obbligatori', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/user/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ nome, cognome, data_nascita })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showAlert('Registrazione completata! Reindirizzamento...', 'success');
+                    setTimeout(() => { window.location.href = '/admin/dashboard'; }, 1500);
+                } else {
+                    showAlert(data.error || 'Errore durante la registrazione', 'error');
+                }
+            } catch (error) {
+                showAlert('Errore di connessione', 'error');
+            }
+        });
+
+        function showAlert(message, type) {
+            const container = document.getElementById('alert-container');
+            container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+        }
+    </script>
+</body>
+
+</html>
